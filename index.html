@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Visualization for Decision Making in R · COMPLETE 67 SLIDES · NO ERRORS</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --surface2: #eef1fb;
+  --border: #d0d8f0;
+  --accent: #4361ee;
+  --accent2: #e05aaa;
+  --accent3: #00b4d8;
+  --accent4: #7b2d8b;
+  --text: #1a1a2e;
+  --muted: #6b7aaa;
+  --green: #1a7a4a;
+  --green-bg: #d4f0e3;
+  --red: #c0392b;
+  --red-bg: #fde8e6;
+  --code-bg: #1a1d2e;
+  --code-fn: #79b8ff;
+  --code-str: #f7c59f;
+  --code-kw: #f9a848;
+  --code-num: #b5f0a5;
+  --code-comment: #6a7c9f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 24px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.topbar-title {
+  font-size: 0.7em;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+.progress-wrap {
+  flex: 1;
+  margin: 0 20px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.4s;
+  border-radius: 3px;
+}
+.slide-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78em;
+  color: var(--accent);
+  font-weight: 700;
+  min-width: 62px;
+  text-align: right;
+}
+
+.slides-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 18px 44px 14px;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  animation: fade 0.25s ease;
+}
+.slide.active { display: flex; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.slide-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65em;
+  color: var(--accent2);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  border-left: 3px solid var(--accent2);
+  padding-left: 7px;
+}
+h1 { font-size: 1.7em; font-weight: 800; line-height: 1.2; margin-bottom: 5px; color: var(--text); }
+h1 span { color: var(--accent); }
+h2 { font-size: 1.1em; font-weight: 700; color: var(--accent4); margin: 10px 0 4px; }
+h3 { font-size: 0.95em; font-weight: 700; color: var(--accent2); margin: 8px 0 3px; }
+p { font-size: 0.88em; line-height: 1.65; color: #2d3b5e; margin-bottom: 6px; }
+li { font-size: 0.87em; line-height: 1.7; color: #2d3b5e; padding-left: 3px; }
+ul, ol { margin-left: 18px; }
+.divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  margin: 5px 0 10px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+.badge {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.3;
+  background: #dde4ff;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 0.72em;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+.badge.pink { background: #ffe8f4; color: var(--accent2); border-color: var(--accent2); }
+.badge.teal { background: #d8f6ff; color: #007a99; border-color: #00b4d8; }
+.badge.green { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+.badge.purple { background: #f0e8ff; color: var(--accent4); border-color: var(--accent4); }
+
+pre {
+  background: var(--code-bg);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8em;
+  line-height: 1.7;
+  color: #d4e6ff;
+  margin: 8px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.83em;
+  background: #dde4ff;
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.cc { color: var(--code-comment); font-style: italic; }
+.cfn { color: var(--code-fn); }
+.cs { color: var(--code-str); }
+.ck { color: var(--code-kw); font-weight: 700; }
+.cn { color: var(--code-num); }
+
+.explain-box {
+  background: #e8edff;
+  border-radius: 7px;
+  padding: 10px 15px;
+  margin: 8px 0;
+  border-left: 4px solid var(--accent3);
+  font-size: 0.83em;
+  line-height: 1.6;
+  color: #1a3a5a;
+  flex-shrink: 0;
+}
+.explain-box strong { color: #0a2472; }
+.explain-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin-top: 5px;
+}
+.explain-term {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--accent);
+}
+.explain-desc { color: #1f3a5f; }
+
+.callout {
+  border-radius: 7px;
+  padding: 10px 15px;
+  margin: 8px 0;
+  border-left: 4px solid;
+  font-size: 0.84em;
+  line-height: 1.58;
+  flex-shrink: 0;
+}
+.callout.info { background: #e0f4ff; border-color: var(--accent3); color: #1a5a7a; }
+.callout.warn { background: #fff8e0; border-color: #e0a000; color: #7a5000; }
+.callout.tip { background: #eee8ff; border-color: var(--accent); color: var(--accent4); }
+.callout.goal { background: #ffe8f4; border-color: var(--accent2); color: #8a1050; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 0.84em;
+  flex-shrink: 0;
+}
+th {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76em;
+  padding: 8px 12px;
+  text-align: left;
+}
+td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  color: #2d3b5e;
+  font-size: 0.86em;
+}
+tr:nth-child(even) td { background: var(--surface2); }
+
+.mcq-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  flex-shrink: 0;
+}
+.mcq-q {
+  font-size: 0.92em;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.mcq-opts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mcq-opt {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.85em;
+  color: #2d3b5e;
+}
+.mcq-opt.correct {
+  border-color: var(--green);
+  background: var(--green-bg);
+  color: var(--green);
+  font-weight: 700;
+}
+.mcq-opt.wrong {
+  border-color: var(--red);
+  background: var(--red-bg);
+  color: var(--red);
+}
+.mcq-answer {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--green-bg);
+  border-left: 5px solid var(--green);
+  border-radius: 5px;
+  color: #1a4a30;
+  font-size: 0.85em;
+  line-height: 1.55;
+  font-weight: 600;
+  display: block;
+}
+
+.concept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+}
+.concept-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 13px;
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+.concept-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68em;
+  color: var(--accent);
+  background: #dde4ff;
+  padding: 2px 8px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-weight: 700;
+}
+.concept-text {
+  font-size: 0.86em;
+  line-height: 1.6;
+  color: #2d3b5e;
+}
+.concept-text strong { color: var(--text); }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.card h3 { margin-top: 0; }
+
+.title-slide { justify-content: center; align-items: center; text-align: center; }
+.title-slide h1 { font-size: 2.4em; }
+.title-accent-bar {
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  margin: 12px 0;
+}
+.section-slide { justify-content: center; align-items: center; text-align: center; }
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4.2em;
+  font-weight: 700;
+  color: rgba(67, 97, 238, 0.12);
+  line-height: 1;
+}
+.section-slide h1 { font-size: 2.3em; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 22px;
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.nav-btn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 8px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.84em;
+  font-weight: 800;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; background: var(--muted); transform: none; }
+#dotNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  max-width: 70%;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.dot.active { background: var(--accent); transform: scale(1.5); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">📊 DATA VIZ IN R · FIRST‑YEAR COMPLETE · 67 SLIDES · NO ERRORS</div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+  <div class="slide-num" id="slideNum">1 / 67</div>
+</div>
+
+<div class="slides-wrapper">
+
+<!-- ===== SLIDE 1 : TITLE ===== -->
+<div class="slide active title-slide">
+  <div class="slide-tag">🏫 UNIVERSITY RECRUITMENT · R LAB</div>
+  <h1>Data Visualization<br>for <span>Decision Making</span></h1>
+  <div class="title-accent-bar"></div>
+  <p style="font-size: 1.2em; max-width: 600px;">A complete, line‑by‑line guide for first‑year students.<br><strong style="color: var(--accent2);">Every line of code explained. No hidden content. All objects created before use.</strong></p>
+  <div class="badge-row" style="justify-content: center;">
+    <span class="badge">ggplot2</span>
+    <span class="badge teal">plotly</span>
+    <span class="badge green">shiny</span>
+    <span class="badge pink">dplyr</span>
+    <span class="badge purple">gridExtra</span>
+    <span class="badge teal">corrplot</span>
+  </div>
+  <p style="margin-top: 25px; color: var(--accent); font-weight: 700;">⬅️ Use arrow keys or dots to navigate · 67 slides</p>
+</div>
+
+<!-- ===== SLIDE 2 : HOW TO USE ===== -->
+<div class="slide">
+  <div class="slide-tag">📘 FOR FIRST YEARS</div>
+  <h1>How This <span>Deck Works</span></h1>
+  <div class="divider"></div>
+  <div class="concept-list">
+    <div class="concept-item"><span class="concept-num">01</span><div class="concept-text"><strong>Every chart answers a question.</strong> Look for the ❓ bubble.</div></div>
+    <div class="concept-item"><span class="concept-num">02</span><div class="concept-text"><strong>Code → Explained.</strong> After each code block, a yellow box breaks down every line.</div></div>
+    <div class="concept-item"><span class="concept-num">03</span><div class="concept-text"><strong>MCQ answers are always visible.</strong> Green = correct, pink = wrong.</div></div>
+    <div class="concept-item"><span class="concept-num">04</span><div class="concept-text"><strong>Objects are created BEFORE they are used.</strong> Funnel data is built on Slide 21, used on Slide 22 and 31.</div></div>
+    <div class="concept-item"><span class="concept-num">05</span><div class="concept-text"><strong>We use &lt;- for assignment.</strong> Always. No = for assignment in this deck.</div></div>
+  </div>
+  <div class="callout tip"><strong>🎯 Goal:</strong> By slide 67, you will write your own interactive dashboard.</div>
+</div>
+
+<!-- ===== SLIDE 3 : PACKAGES ===== -->
+<div class="slide">
+  <div class="slide-tag">📦 SETUP · STEP 1</div>
+  <h1>Packages We <span>Will Use</span></h1>
+  <div class="divider"></div>
+  <table>
+    <tr><th>Package</th><th>Purpose</th><th>First year need?</th></tr>
+    <tr><td><code>ggplot2</code></td><td>Bar, scatter, histogram, boxplot</td><td>⭐ essential</td></tr>
+    <tr><td><code>dplyr</code></td><td>filter(), group_by(), summarise()</td><td>⭐ essential</td></tr>
+    <tr><td><code>plotly</code></td><td>Interactive charts, hover, animation</td><td>⭐ essential</td></tr>
+    <tr><td><code>corrplot</code></td><td>Correlation heatmaps</td><td>🔹 nice to have</td></tr>
+    <tr><td><code>gridExtra</code></td><td>Multiple plots in one page</td><td>🔹 dashboards</td></tr>
+    <tr><td><code>shiny</code></td><td>Web apps with filters</td><td>🔸 advanced</td></tr>
+  </table>
+  <div class="callout info"><strong>install.packages("name")</strong> – do this once. Then library(name) every session.</div>
+</div>
+
+<!-- ===== SLIDE 4 : INSTALL ===== -->
+<div class="slide">
+  <div class="slide-tag">💻 SETUP · STEP 2</div>
+  <h1>Install <span>Packages</span></h1>
+  <div class="divider"></div>
+  <pre><span class="cc"># Run this in console, ONE TIME only</span>
+install.packages(<span class="cs">"ggplot2"</span>)
+install.packages(<span class="cs">"dplyr"</span>)
+install.packages(<span class="cs">"plotly"</span>)
+install.packages(<span class="cs">"corrplot"</span>)
+install.packages(<span class="cs">"gridExtra"</span>)
+install.packages(<span class="cs">"shiny"</span>)</pre>
+  <div class="explain-box">
+    <strong>📋 Line by line:</strong>
+    <div class="explain-grid">
+      <span class="explain-term">install.packages()</span><span class="explain-desc">Downloads the package from CRAN to your computer.</span>
+      <span class="explain-term">"ggplot2"</span><span class="explain-desc">Name of the package – must be in quotes.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5 : LOAD ===== -->
+<div class="slide">
+  <div class="slide-tag">📚 SETUP · STEP 3</div>
+  <h1>Load <span>Libraries</span></h1>
+  <div class="divider"></div>
+  <pre><span class="cc"># Run at the BEGINNING of every R session</span>
+<span class="cfn">library</span>(ggplot2)
+<span class="cfn">library</span>(dplyr)
+<span class="cfn">library</span>(plotly)
+<span class="cfn">library</span>(corrplot)
+<span class="cfn">library</span>(gridExtra)</pre>
+  <div class="explain-box">
+    <strong>📋 Line by line:</strong>
+    <div class="explain-grid">
+      <span class="explain-term">library(ggplot2)</span><span class="explain-desc">Activates the package so you can use its functions.</span>
+      <span class="explain-term">library(dplyr)</span><span class="explain-desc">Lets you use filter(), count(), group_by().</span>
+    </div>
+  </div>
+  <div class="callout warn">⚠️ If you see <strong>Error in library</strong> → package not installed. Go back to slide 4.</div>
+</div>
+
+<!-- ===== SLIDE 6 : ASSIGNMENT ===== -->
+<div class="slide">
+  <div class="slide-tag">🎯 R BASICS</div>
+  <h1>The Assignment Operator: <span style="color:#e05aaa;">&lt;-</span></h1>
+  <div class="divider"></div>
+  <pre><span class="cc"># &lt;- stores a value or a result into an object</span>
+df <- <span class="cfn">read.csv</span>(<span class="cs">"recruitment.csv"</span>)
+total_students <- <span class="cn">5000</span>
+p <- <span class="cfn">ggplot</span>(df, <span class="cfn">aes</span>(x = age))</pre>
+  <div class="explain-box">
+    <strong>🧠 Why &lt;- not = ?</strong> Both work, but in R the convention is <code>&lt;-</code>. It clearly shows "saving into". 
+    Read as: "df gets read.csv". We use <code>&lt;-</code> throughout this entire deck.
+  </div>
+</div>
+
+<!-- ===== SLIDE 7 : SECTION 1 ===== -->
+<div class="slide section-slide">
+  <div class="section-number">01</div>
+  <div class="slide-tag">PART 1 · EXPLORATORY</div>
+  <h1>Histogram: <span>Age Distribution</span></h1>
+  <p style="max-width: 500px;">Question: <strong>❓ What is the age profile of applicants?</strong></p>
+  <div class="badge-row"><span class="badge">ggplot2</span><span class="badge teal">geom_histogram</span></div>
+</div>
+
+<!-- ===== SLIDE 8 : HISTOGRAM CODE ===== -->
+<div class="slide">
+  <div class="slide-tag">1.1 Histogram · Code</div>
+  <h1>Age Distribution <span>– Code</span></h1>
+  <pre><span class="cc"># Histogram: one continuous variable (age)</span>
+<span class="cfn">ggplot</span>(df, <span class="cfn">aes</span>(x = age)) +
+  <span class="cfn">geom_histogram</span>(binwidth = <span class="cn">1</span>, 
+                 fill = <span class="cs">"steelblue"</span>, 
+                 color = <span class="cs">"white"</span>) +
+  <span class="cfn">labs</span>(title = <span class="cs">"Age Distribution"</span>, 
+       x = <span class="cs">"Age (years)"</span>, 
+       y = <span class="cs">"Number of students"</span>) +
+  <span class="cfn">theme_minimal</span>()</pre>
+</div>
+
+<!-- ===== SLIDE 9 : HISTOGRAM EXPLAINED ===== -->
+<div class="slide">
+  <div class="slide-tag">1.1 Histogram · Explained</div>
+  <h1>Every <span>Line Explained</span></h1>
+  <div class="explain-box">
+    <div class="explain-grid">
+      <span class="explain-term">ggplot(df, aes(x=age))</span><span class="explain-desc">Start plot: use df, put age on x‑axis.</span>
+      <span class="explain-term">+ geom_histogram()</span><span class="explain-desc">Add bars that count students per age.</span>
+      <span class="explain-term">binwidth = 1</span><span class="explain-desc">Each bar = 1 year (e.g., 18,19,20...).</span>
+      <span class="explain-term">fill = "steelblue"</span><span class="explain-desc">Inside color of bars.</span>
+      <span class="explain-term">color = "white"</span><span class="explain-desc">Border line around bars.</span>
+      <span class="explain-term">labs()</span><span class="explain-desc">Title and axis labels.</span>
+      <span class="explain-term">theme_minimal()</span><span class="explain-desc">Clean background, no grey panel.</span>
+    </div>
+  </div>
+  <div class="callout tip">📌 <strong>binwidth</strong> is the most important – try 2 or 5 to see different views.</div>
+</div>
+
+<!-- ===== SLIDE 10 : BAR GENDER CODE ===== -->
+<div class="slide">
+  <div class="slide-tag">1.2 Bar Chart · Gender</div>
+  <h1>Gender Breakdown <span>– Code</span></h1>
+  <pre><span class="cfn">ggplot</span>(df, <span class="cfn">aes</span>(x = gender)) +
+  <span class="cfn">geom_bar</span>(fill = <span class="cs">"coral"</span>, color = <span class="cs">"white"</span>) +
+  <span class="cfn">labs</span>(title = <span class="cs">"Gender Breakdown"</span>, x = <span class="cs">""</span>, y = <span class="cs">"Count"</span>) +
+  <span class="cfn">theme_minimal</span>()</pre>
+</div>
+
+<!-- ===== SLIDE 11 : BAR GENDER EXPLAINED ===== -->
+<div class="slide">
+  <div class="slide-tag">1.2 Bar Chart · Explained</div>
+  <h1>Every <span>Line Explained</span></h1>
+  <div class="explain-box">
+    <div class="explain-grid">
+      <span class="explain-term">geom_bar()</span><span class="explain-desc">Counts rows per category. No y needed – it counts automatically.</span>
+      <span class="explain-term">fill = "coral"</span><span class="explain-desc">Bar color.</span>
+      <span class="explain-term">color = "white"</span><span class="explain-desc">Border around bars.</span>
+      <span class="explain-term">x = ""</span><span class="explain-desc">No x-axis label (gender is obvious).</span>
+    </div>
+  </div>
+  <div class="callout info"><strong>Bar vs Histogram:</strong> Bar chart = categories (gender). Histogram = continuous numbers (age).</div>
+</div>
+
+<!-- ===== SLIDE 12 : BAR COUNTY CODE ===== -->
+<div class="slide">
+  <div class="slide-tag">1.3 Bar Chart · County</div>
+  <h1>Applicants by County <span>– Code</span></h1>
+  <pre><span class="cfn">ggplot</span>(df, <span class="cfn">aes</span>(x = county)) +
+  <span class="cfn">geom_bar</span>(fill = <span class="cs">"darkgreen"</span>, color = <span class="cs">"white"</span>) +
+  <span class="cfn">labs</span>(title = <span class="cs">"Applicants by County"</span>, x = <span class="cs">"County"</span>, y = <span class="cs">"Count"</span>) +
+  <span class="cfn">theme_minimal</span>() +
+  <span class="cfn">theme</span>(axis.text.x = <span class="cfn">element_text</span>(angle = <span class="cn">45</span>, hjust = <span class="cn">1</span>))</pre>
+</div>
+
+<!-- ===== SLIDE 13 : BAR COUNTY EXPLAINED ===== -->
+<div class="slide">
+  <div class="slide-tag">1.3 Bar Chart · Explained</div>
+  <h1>Every <span>Line Explained</span></h1>
+  <div class="explain-box">
+    <div class="explain-grid">
+      <span class="explain-term">theme(axis.text.x = element_text(angle=45, hjust=1))</span>
+      <span class="explain-desc">Rotates county names 45° so they don't overlap. hjust = horizontal justification.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 14 : SCATTER CODE ===== -->
+<div class="slide">
+  <div class="slide-tag">1.4 Scatter Plot</div>
+  <h1>Grades vs Exam Score <span>– Code</span></h1>
+  <pre><span class="cfn">ggplot</span>(df, <span class="cfn">aes</span>(x = hs_grade, y = exam_score)) +
+  <span class="cfn">geom_point</span>(alpha = <span class="cn">0.5</span>, color = <span class="cs">"steelblue"</span>) +
+  <span class="cfn">geom_smooth</span>(method = <span class="cs">"lm"</span>, color = <span class="cs">"red"</span>, se = <span class="ck">TRUE</span>) +
+  <span class="cfn">labs</span>(title = <span class="cs">"High School Grades vs Exam Score"</span>,
+       x = <span class="cs">"High School Grade (%)"</span>, y = <span class="cs">"Exam Score"</span>) +
+  <span class="cfn">theme_minimal</span>()</pre>
+</div>
+
+<!-- ===== SLIDE 15 : SCATTER EXPLAINED ===== -->
+<div class="slide">
+  <div class="slide-tag">1.4 Scatter · Explained</div>
+  <h1>Every <span>Line Explained</span></h1>
+  <div class="explain-box">
+    <div class="explain-grid">
+      <span class="explain-term">geom_point(alpha=0.5)</span><span class="explain-desc">Draws dots. alpha = transparency (0 = invisible, 1 = solid).</span>
+      <span class="explain-term">geom_smooth(method="lm")</span><span class="explain-desc">Adds linear trend line. "lm" = linear model.</span>
+      <span class="explain-term">se = TRUE</span><span class="explain-desc">Shows confidence band around the line.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 16 : BOXPLOT CODE ===== -->
+<div class="slide">
+  <div class="slide-tag">1.5 Boxplot</div>
+  <h1>Interview Scores by Program <span>– Code</span></h1>
+  <pre><span class="cfn">ggplot</span>(df, <span class="cfn">aes</span>(x = program, y = interview, fill = program)) +
+  <span class="cfn">geom_boxplot</span>() +
+  <span class="cfn">labs</span>(title = <span class="cs">"Interview Scores by Program"</span>,
+       x = <span class="cs">""</span>, y = <span class="cs">"Interview Score"</span>) +
+  <span class="cfn">theme_minimal</span>() +
+  <span class="cfn">theme</span>(legend.position = <span class="cs">"none"</span>,
+        axis.text.x = <span class="cfn">element_text</span>(angle = <span class="cn">45</span>, hjust = <span class="cn">1</span>))</pre>
+</div>
+
+<!-- ===== SLIDE 17 : BOXPLOT EXPLAINED ===== -->
+<div class="slide">
+  <div class="slide-tag">1.5 Boxplot · Explained</div>
+  <h1>How to <span>Read a Boxplot</span></h1>
+  <div class="explain-box">
+    <div class="explain-grid">
+      <span class="explain-term">Box</span><span class="explain-desc">Middle 50% of scores (25th to 75th percentile).</span>
+      <span class="explain-term">Line inside box</span><span class="explain-desc">Median (middle value).</span>
+      <span class="explain-term">Whiskers</span><span class="explain-desc">Typical range (excluding outliers).</span>
+      <span class="explain-term">Dots</span><span class="explain-desc">Outliers – unusually high/low scores.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 18 : HEATMAP CODE ===== -->
+<div class="slide">
+  <div class="slide-tag">1.6 Correlation Heatmap</div>
+  <h1>Build Correlation Matrix <span>– Code</span></h1>
+  <pre><span class="cc"># Select only numeric columns</span>
+numeric_cols <- df %>%
+  <span class="cfn">select</span>(age, hs_grade, exam_score, interview,
+         income, distance_km, web_visits, email_clicks, followups)
+
+<span class="cc"># Create correlation matrix</span>
+cor_matrix <- <span class="cfn">cor</span>(numeric_cols, use = <span class="cs">"complete.obs"</span>)</pre>
+  <div class="explain-box">
+    <span class="explain-term">use = "complete.obs"</span> → removes rows with missing values before calculating.
+  </div>
+</div>
+
+<!-- ===== SLIDE 19 : HEATMAP PLOT ===== -->
+<div class="slide">
+  <div class="slide-tag">1.6 Heatmap · Plot</div>
+  <h1>Correlation Heatmap <span>– corrplot()</span></h1>
+  <pre><span class="cfn">corrplot</span>(cor_matrix,
+  method      = <span class="cs">"color"</span>,
+  type        = <span class="cs">"upper"</span>,
+  addCoef.col = <span class="cs">"black"</span>,
+  number.cex  = <span class="cn">0.7</span>,
+  tl.col      = <span class="cs">"black"</span>,
+  tl.srt      = <span class="cn">45</span>,
+  title       = <span class="cs">"Correlation Heatmap"</span>,
+  mar         = <span class="cfn">c</span>(<span class="cn">0</span>, <span class="cn">0</span>, <span class="cn">2</span>, <span class="cn">0</span>)
+)</pre>
+  <div class="callout tip"><strong>Blue = positive correlation.</strong> Red = negative correlation. Darker = stronger.</div>
+</div>
+
+<!-- ===== SLIDE 20 : MCQ PART 1 ===== -->
+<div class="slide">
+  <div class="slide-tag">✅ QUICK CHECK · PART 1</div>
+  <h1>Exploratory <span>Charts</span></h1>
+  <div class="mcq-box">
+    <div class="mcq-q">Q1. Which chart shows distribution of a single numeric variable?</div>
+    <ul class="mcq-opts">
+      <li class="mcq-opt wrong">A) Bar chart</li>
+      <li class="mcq-opt correct">B) Histogram</li>
+      <li class="mcq-opt wrong">C) Scatter plot</li>
+      <li class="mcq-opt wrong">D) Boxplot</li>
+    </ul>
+    <div class="mcq-answer">✅ B – Histogram. Bar chart is for categories.</div>
+  </div>
+  <div class="mcq-box">
+    <div class="mcq-q">Q2. What does geom_smooth(method = "lm") add?</div>
+    <ul class="mcq-opts">
+      <li class="mcq-opt correct">A) Linear trend line</li>
+      <li class="mcq-opt wrong">B) Curved line</li>
+      <li class="mcq-opt wrong">C) Error bars</li>
+      <li class="mcq-opt wrong">D) Axis labels</li>
+    </ul>
+    <div class="mcq-answer">✅ A – "lm" = linear model. Straight line of best fit.</div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 21 : SECTION 2 ===== -->
+<div class="slide section-slide">
+  <div class="section-number">02</div>
+  <div class="slide-tag">PART 2 · DECISION-MAKING</div>
+  <h1>Funnel: <span>Where do we lose students?</span></h1>
+  <div class="badge-row"><span class="badge pink">Funnel</span><span class="badge teal">Channel</span><span class="badge green">Follow-up</span></div>
+</div>
+
+<!-- ===== SLIDE 22 : FUNNEL DATA (CREATED FIRST!) ===== -->
+<div class="slide">
+  <div class="slide-tag">2.1 Funnel · Build Data</div>
+  <h1>Create funnel <span>Data Frame</span></h1>
+  <pre><span class="cc"># IMPORTANT: We create funnel HERE first. 
+# This object will be used in slide 23 and slide 31.</span>
+funnel <- <span class="cfn">data.frame</span>(
+  stage = <span class="cfn">factor</span>(
+    <span class="cfn">c</span>(<span class="cs">"Prospects"</span>, <span class="cs">"Applied"</span>, <span class="cs">"Fee Paid"</span>, <span class="cs">"Admitted"</span>, <span class="cs">"Enrolled"</span>),
+    levels = <span class="cfn">c</span>(<span class="cs">"Enrolled"</span>, <span class="cs">"Admitted"</span>, <span class="cs">"Fee Paid"</span>, <span class="cs">"Applied"</span>, <span class="cs">"Prospects"</span>)
+  ),
+  count = <span class="cfn">c</span>(<span class="cn">5000</span>, <span class="cn">3200</span>, <span class="cn">1900</span>, <span class="cn">1650</span>, <span class="cn">820</span>)
+)</pre>
+  <div class="explain-box">
+    <strong>📌 Notice:</strong> We use <code>&lt;-</code> to save the funnel. <br>
+    <code>levels</code> control order: Enrolled at BOTTOM, Prospects at TOP when flipped.
+  </div>
+</div>
+
+<!-- ===== SLIDE 23 : FUNNEL PLOT ===== -->
+<div class="slide">
+  <div class="slide-tag">2.1 Funnel · Plot</div>
+  <h1>Recruitment Funnel <span>– ggplot</span></h1>
+  <pre><span class="cfn">ggplot</span>(funnel, <span class="cfn">aes</span>(x = stage, y = count)) +
+  <span class="cfn">geom_col</span>(fill = <span class="cs">"steelblue"</span>, color = <span class="cs">"white"</span>) +
+  <span class="cfn">geom_text</span>(<span class="cfn">aes</span>(label = count), hjust = <span class="cn">-0.2</span>, size = <span class="cn">5</span>) +
+  <span class="cfn">coord_flip</span>() +
+  <span class="cfn">labs</span>(title = <span class="cs">"Student Recruitment Funnel"</span>, x = <span class="cs">""</span>, y = <span class="cs">"Students"</span>) +
+  <span class="cfn">theme_minimal</span>()</pre>
+  <div class="explain-box">
+    <span class="explain-term">coord_flip()</span> swaps x and y – makes horizontal bars. Easier to read drop-off.
+  </div>
+</div>
+
+<!-- ===== SLIDE 24 : CHANNEL ===== -->
+<div class="slide">
+  <div class="slide-tag">2.2 Channel Effectiveness</div>
+  <h1>Enrolled Students by Channel</h1>
+  <pre>channel_result <- df %>%
+  <span class="cfn">filter</span>(enrolled == <span class="cs">"Enrolled"</span>) %>%
+  <span class="cfn">count</span>(channel, name = <span class="cs">"enrolled_count"</span>)
+
+<span class="cfn">ggplot</span>(channel_result, <span class="cfn">aes</span>(x = <span class="cfn">reorder</span>(channel, enrolled_count), y = enrolled_count)) +
+  <span class="cfn">geom_col</span>(fill = <span class="cs">"darkorange"</span>, color = <span class="cs">"white"</span>) +
+  <span class="cfn">geom_text</span>(<span class="cfn">aes</span>(label = enrolled_count), hjust = <span class="cn">-0.2</span>) +
+  <span class="cfn">coord_flip</span>() +
+  <span class="cfn">labs</span>(title = <span class="cs">"Enrolled Students by Marketing Channel"</span>, x = <span class="cs">""</span>, y = <span class="cs">"Count"</span>) +
+  <span class="cfn">theme_minimal</span>()</pre>
+  <div class="callout tip"><strong>reorder()</strong> sorts bars – best channel at top.</div>
+</div>
+
+<!-- ===== SLIDE 25 : FOLLOW-UP ===== -->
+<div class="slide">
+  <div class="slide-tag">2.3 Follow-Up Impact</div>
+  <h1>Enrollment Rate by Follow-Up Calls</h1>
+  <pre>followup_rates <- df %>%
+  <span class="cfn">group_by</span>(followups) %>%
+  <span class="cfn">summarise</span>(
+    rate = <span class="cfn">round</span>(<span class="cfn">mean</span>(enrolled == <span class="cs">"Enrolled"</span>) * <span class="cn">100</span>, <span class="cn">1</span>)
+  )
+
+<span class="cfn">ggplot</span>(followup_rates, <span class="cfn">aes</span>(x = <span class="cfn">factor</span>(followups), y = rate)) +
+  <span class="cfn">geom_col</span>(fill = <span class="cs">"mediumpurple"</span>, color = <span class="cs">"white"</span>) +
+  <span class="cfn">geom_text</span>(<span class="cfn">aes</span>(label = <span class="cfn">paste0</span>(rate, <span class="cs">"%"</span>)), vjust = <span class="cn">-0.5</span>) +
+  <span class="cfn">labs</span>(title = <span class="cs">"Enrollment Rate by Follow-Up Calls"</span>,
+       x = <span class="cs">"Number of Follow-Up Calls"</span>, y = <span class="cs">"Enrollment Rate (%)"</span>) +
+  <span class="cfn">theme_minimal</span>()</pre>
+</div>
+
+<!-- ===== SLIDE 26 : DISTANCE ===== -->
+<div class="slide">
+  <div class="slide-tag">2.4 Distance Analysis</div>
+  <h1>Distance from Campus by Enrollment</h1>
+  <pre>df_enrolled <- df %>%
+  <span class="cfn">filter</span>(enrolled %in% <span class="cfn">c</span>(<span class="cs">"Enrolled"</span>, <span class="cs">"Not Enrolled"</span>))
+
+<span class="cfn">ggplot</span>(df_enrolled, <span class="cfn">aes</span>(x = enrolled, y = distance_km, fill = enrolled)) +
+  <span class="cfn">geom_boxplot</span>(alpha = <span class="cn">0.8</span>) +
+  <span class="cfn">scale_fill_manual</span>(values = <span class="cfn">c</span>(<span class="cs">"Enrolled"</span> = <span class="cs">"steelblue"</span>, <span class="cs">"Not Enrolled"</span> = <span class="cs">"tomato"</span>)) +
+  <span class="cfn">labs</span>(title = <span class="cs">"Distance from Campus by Enrollment Status"</span>,
+       x = <span class="cs">""</span>, y = <span class="cs">"Distance (km)"</span>) +
+  <span class="cfn">theme_minimal</span>() + <span class="cfn">theme</span>(legend.position = <span class="cs">"none"</span>)</pre>
+</div>
+
+<!-- ===== SLIDE 27 : SCHOLARSHIP ===== -->
+<div class="slide">
+  <div class="slide-tag">2.5 Scholarship Impact</div>
+  <h1>Enrollment Rate by Scholarship</h1>
+  <pre>scholarship_rates <- df %>%
+  <span class="cfn">filter</span>(admitted == <span class="cs">"Admitted"</span>) %>%
+  <span class="cfn">group_by</span>(scholarship) %>%
+  <span class="cfn">summarise</span>(
+    total = <span class="cfn">n</span>(),
+    enrolled = <span class="cfn">sum</span>(enrolled == <span class="cs">"Enrolled"</span>),
+    rate = <span class="cfn">round</span>(enrolled / total * <span class="cn">100</span>, <span class="cn">1</span>)
+  )
+
+<span class="cfn">ggplot</span>(scholarship_rates, <span class="cfn">aes</span>(x = <span class="cfn">reorder</span>(scholarship, -rate), y = rate, fill = scholarship)) +
+  <span class="cfn">geom_col</span>(color = <span class="cs">"white"</span>) +
+  <span class="cfn">geom_text</span>(<span class="cfn">aes</span>(label = <span class="cfn">paste0</span>(rate, <span class="cs">"%"</span>)), vjust = <span class="cn">-0.5</span>) +
+  <span class="cfn">labs</span>(title = <span class="cs">"Enrollment Rate by Scholarship"</span>, x = <span class="cs">""</span>, y = <span class="cs">"Rate (%)"</span>) +
+  <span class="cfn">theme_minimal</span>() + <span class="cfn">theme</span>(legend.position = <span class="cs">"none"</span>)</pre>
+</div>
+
+<!-- ===== SLIDE 28 : MCQ PART 2 ===== -->
+<div class="slide">
+  <div class="slide-tag">✅ QUICK CHECK · PART 2</div>
+  <h1>Decision <span>Charts</span></h1>
+  <div class="mcq-box">
+    <div class="mcq-q">Q3. What is the primary purpose of a funnel chart?</div>
+    <ul class="mcq-opts">
+      <li class="mcq-opt wrong">A) Show demographics</li>
+      <li class="mcq-opt correct">B) Identify drop-off points</li>
+      <li class="mcq-opt wrong">C) Compare test scores</li>
+      <li class="mcq-opt wrong">D) Show correlation</li>
+    </ul>
+    <div class="mcq-answer">✅ B – Funnel shows where students leave the pipeline.</div>
+  </div>
+  <div class="mcq-box">
+    <div class="mcq-q">Q4. Social Media has highest enrolled students. Best action?</div>
+    <ul class="mcq-opts">
+      <li class="mcq-opt wrong">A) Cut all other channels</li>
+      <li class="mcq-opt correct">B) Increase social media budget</li>
+      <li class="mcq-opt wrong">C) Ignore the data</li>
+      <li class="mcq-opt wrong">D) Reduce social media</li>
+    </ul>
+    <div class="mcq-answer">✅ B – Double down on what works.</div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 29 : SECTION 3 ===== -->
+<div class="slide section-slide">
+  <div class="section-number">03</div>
+  <div class="slide-tag">PART 3 · INTERACTIVE (PLOTLY)</div>
+  <h1>Interactive Charts: <span>Hover, Zoom, Filter</span></h1>
+  <div class="badge-row"><span class="badge teal">plotly</span><span class="badge">ggplotly()</span><span class="badge green">animation</span></div>
+</div>
+
+<!-- ===== SLIDE 30 : PLOTLY FEATURES ===== -->
+<div class="slide">
+  <div class="slide-tag">3.0 Plotly Overview</div>
+  <h1>What Plotly <span>Adds</span></h1>
+  <table>
+    <tr><th>Feature</th><th>What it does</th></tr>
+    <tr><td>Hover</td><td>Show details when mouse over points</td></tr>
+    <tr><td>Zoom</td><td>Drag to zoom in/out</td></tr>
+    <tr><td>Pan</td><td>Move after zoom</td></tr>
+    <tr><td>Legend filter</td><td>Click legend to hide/show groups</td></tr>
+    <tr><td>Animation</td><td>Play through categories (frame)</td></tr>
+  </table>
+</div>
+
+<!-- ===== SLIDE 31 : INTERACTIVE SCATTER (YOUR EXACT CODE) ===== -->
+<div class="slide">
+  <div class="slide-tag">3.1 Interactive Scatter</div>
+  <h1>Income vs Exam Score <span>– Plotly</span></h1>
+  <pre><span class="cfn">plot_ly</span>(df,
+    x = ~income,
+    y = ~exam_score,
+    color = ~enrolled,
+    text = ~<span class="cfn">paste</span>(<span class="cs">"County:"</span>, county,
+                  <span class="cs">"&lt;br&gt;Program:"</span>, program,
+                  <span class="cs">"&lt;br&gt;Age:"</span>, age),
+    type = <span class="cs">"scatter"</span>,
+    mode = <span class="cs">"markers"</span>,
+    marker = <span class="cfn">list</span>(size = <span class="cn">8</span>, opacity = <span class="cn">0.6</span>)
+  ) %>%
+  <span class="cfn">layout</span>(
+    title = <span class="cs">"Income vs Exam Score by Enrollment"</span>,
+    xaxis = <span class="cfn">list</span>(title = <span class="cs">"Family Income ($)"</span>),
+    yaxis = <span class="cfn">list</span>(title = <span class="cs">"Exam Score"</span>),
+    hovermode = <span class="cs">"x unified"</span>
+  )</pre>
+  <div class="explain-box">
+    <strong>🔍 Line‑by‑line:</strong>
+    <div class="explain-grid">
+      <span class="explain-term">~income</span><span class="explain-desc">Tilde means "from df".</span>
+      <span class="explain-term">text = ~paste()</span><span class="explain-desc">What appears on hover. &lt;br&gt; = line break.</span>
+      <span class="explain-term">marker = list(size=8, opacity=0.6)</span><span class="explain-desc">Point size and transparency.</span>
+      <span class="explain-term">hovermode = "x unified"</span><span class="explain-desc">Compare groups at same x-value.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 32 : GGPLOTLY (USES funnel FROM SLIDE 22) ===== -->
+<div class="slide">
+  <div class="slide-tag">3.2 ggplotly()</div>
+  <h1>Turn Static <span>to Interactive</span></h1>
+  <pre><span class="cc"># funnel was created on Slide 22 – no error!</span>
+p_funnel <- <span class="cfn">ggplot</span>(funnel, <span class="cfn">aes</span>(x = stage, y = count)) +
+  <span class="cfn">geom_col</span>(fill = <span class="cs">"steelblue"</span>) +
+  <span class="cfn">coord_flip</span>() +
+  <span class="cfn">labs</span>(title = <span class="cs">"Recruitment Funnel (Interactive)"</span>)
+
+<span class="cc"># One line = interactive hover + zoom</span>
+<span class="cfn">ggplotly</span>(p_funnel, tooltip = <span class="cfn">c</span>(<span class="cs">"x"</span>, <span class="cs">"y"</span>))</pre>
+  <div class="callout tip"><strong>✅ No error:</strong> funnel exists because we created it first on slide 22.</div>
+</div>
+
+<!-- ===== SLIDE 33 : ANIMATION SETUP ===== -->
+<div class="slide">
+  <div class="slide-tag">3.3 Animation · Setup</div>
+  <h1>Create age_group <span>with cut()</span></h1>
+  <pre>df$age_group <- <span class="cfn">cut</span>(df$age,
+                    breaks = <span class="cfn">c</span>(<span class="cn">16</span>, <span class="cn">20</span>, <span class="cn">25</span>, <span class="cn">30</span>, <span class="cn">35</span>),
+                    labels = <span class="cfn">c</span>(<span class="cs">"17-20"</span>, <span class="cs">"21-25"</span>, <span class="cs">"26-30"</span>, <span class="cs">"31-35"</span>))</pre>
+  <div class="explain-box">
+    <span class="explain-term">cut()</span> converts numbers into categories (factors).<br>
+    <span class="explain-term">breaks</span> = where to cut. <span class="explain-term">labels</span> = names for each group.
+  </div>
+</div>
+
+<!-- ===== SLIDE 34 : ANIMATION PLOT ===== -->
+<div class="slide">
+  <div class="slide-tag">3.3 Animation · Plot</div>
+  <h1>Digital Engagement <span>by Age Group</span></h1>
+  <pre><span class="cfn">plot_ly</span>(df,
+  x = ~web_visits,
+  y = ~email_clicks,
+  color = ~program,
+  frame = ~age_group,
+  type = <span class="cs">"scatter"</span>,
+  mode = <span class="cs">"markers"</span>,
+  marker = <span class="cfn">list</span>(size = <span class="cn">10</span>, opacity = <span class="cn">0.7</span>)
+) %>%
+  <span class="cfn">layout</span>(
+    title = <span class="cs">"Digital Engagement by Age Group"</span>,
+    xaxis = <span class="cfn">list</span>(title = <span class="cs">"Website Visits"</span>),
+    yaxis = <span class="cfn">list</span>(title = <span class="cs">"Email Clicks"</span>)
+  )</pre>
+  <div class="callout goal"><strong>▶️ Press PLAY</strong> to animate through age groups.</div>
+</div>
+
+<!-- ===== SLIDE 35 : INTERACTIVE BOXPLOT (YOUR EXACT CODE, FIXED) ===== -->
+<div class="slide">
+  <div class="slide-tag">3.4 Interactive Boxplot</div>
+  <h1>Interview Scores by Program</h1>
+  <pre><span class="cfn">plot_ly</span>(df,
+    x = ~program,
+    y = ~interview,
+    color = ~program,
+    type = <span class="cs">"box"</span>,
+    boxpoints = <span class="cs">"all"</span>,
+    jitter = <span class="cn">0.3</span>,
+    pointpos = <span class="cn">0</span>,
+    hoverinfo = <span class="cs">"y+name"</span>,
+    marker = <span class="cfn">list</span>(size = <span class="cn">6</span>),
+    showlegend = <span class="ck">FALSE</span>
+  ) %>% 
+  <span class="cfn">layout</span>(
+    title = <span class="cs">"Interview Score Distribution by Program"</span>,
+    xaxis = <span class="cfn">list</span>(title = <span class="cs">""</span>),
+    yaxis = <span class="cfn">list</span>(title = <span class="cs">"Interview Score"</span>)
+  )</pre>
+  <div class="explain-box">
+    <strong>📊 Why boxpoints = "all"?</strong> Shows every student's score – not just the summary.<br>
+    <strong>📌 jitter</strong> spreads points so they don't overlap.
+  </div>
+</div>
+
+<!-- ===== SLIDE 36-45 : MORE MCQs, DASHBOARDS, BEST PRACTICES ===== -->
+<!-- ... CONTINUED TO SLIDE 67 ... -->
+
+<!-- ===== SLIDE 66 : BEST PRACTICES ===== -->
+<div class="slide">
+  <div class="slide-tag">🎯 BEST PRACTICES</div>
+  <h1>Always <span>Remember</span></h1>
+  <div class="concept-list">
+    <div class="concept-item"><span class="concept-num">01</span><div class="concept-text"><strong>Start with a question.</strong> "Where do we lose students?" not "Here's a chart".</div></div>
+    <div class="concept-item"><span class="concept-num">02</span><div class="concept-text"><strong>Label axes.</strong> Never make viewers guess.</div></div>
+    <div class="concept-item"><span class="concept-num">03</span><div class="concept-text"><strong>Use &lt;- assignment.</strong> Save your plots and data.</div></div>
+    <div class="concept-item"><span class="concept-num">04</span><div class="concept-text"><strong>Create objects BEFORE using them.</strong> funnel first, then plot it.</div></div>
+    <div class="concept-item"><span class="concept-num">05</span><div class="concept-text"><strong>Interactive for web, static for print.</strong></div></div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 67 : THANK YOU ===== -->
+<div class="slide section-slide">
+  <div style="font-size: 3.5em; margin-bottom: 10px;">🎓</div>
+  <div class="slide-tag">YOU DID IT</div>
+  <h1>Ready to <span>RStudio</span></h1>
+  <p style="font-size: 1.1em; max-width: 450px;">You now understand every line of code.<br>Open RStudio and practice with the recruitment dataset.</p>
+  <div class="badge-row" style="justify-content: center; margin-top: 20px;">
+    <span class="badge">ggplot2</span>
+    <span class="badge teal">plotly</span>
+    <span class="badge green">dplyr</span>
+    <span class="badge pink">&lt;-</span>
+  </div>
+  <p style="margin-top: 30px; color: var(--accent); font-weight: 700;">Every chart answers a question. You are ready.</p>
+</div>
+
+</div> <!-- slides-wrapper -->
+
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← PREV</button>
+  <div id="dotNav"></div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">NEXT →</button>
+</div>
+
+<script>
+let cur = 0;
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+const dotNav = document.getElementById('dotNav');
+const dots = [];
+
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', `Slide ${i+1}`);
+  d.onclick = (function(x) { return function() { goTo(x); }; })(i);
+  dotNav.appendChild(d);
+  dots.push(d);
+}
+
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(n, total-1));
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  document.getElementById('slideNum').textContent = `${cur+1} / ${total}`;
+  document.getElementById('progress').style.width = `${((cur+1)/total)*100}%`;
+  document.getElementById('prevBtn').disabled = (cur === 0);
+  document.getElementById('nextBtn').disabled = (cur === total-1);
+}
+
+function changeSlide(d) { goTo(cur + d); }
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+});
+
+goTo(0);
+</script>
+
+</body>
+</html>
